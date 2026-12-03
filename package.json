@@ -20,13 +20,14 @@
     "vin-generator": "1.0.1"
   },
   "scripts": {
+    "bump": "bumpp patch --commit --tag --push --yes",
+    "release": "pnpm cc && pnpm test && pnpm bump",
+    "preinstall": "npx only-allow pnpm",
     "start": "node server",
     "dev": "nodemon server",
     "test": "mocha --recursive",
     "ct": "mocha --recursive --watch",
     "coverage": "nyc mocha --recursive",
-    "predeploy": "yarn version --patch",
-    "deploy": "git push --follow-tags",
     "build": "docker-compose build",
     "up": "docker-compose up",
     "down": "docker-compose down",
@@ -37,10 +38,12 @@
     "uuid": "open https://mock-x42.vercel.app/api/uuid"
   },
   "devDependencies": {
+    "bumpp": "12.3.0",
     "chai": "6.3.0",
     "chai-http": "5.2.1",
     "mocha": "12.0.3",
     "nyc": "18.0.0",
+    "only-allow": "1.2.2",
     "prettier": "3.10.2",
     "sinon": "22.1.0"
   }

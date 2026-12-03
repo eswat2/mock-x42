@@ -1,0 +1,4 @@
+packages:
+  - '.'
+minimumReleaseAgeExclude:
+  - prettier@3.10.2

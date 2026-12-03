@@ -17,8 +17,8 @@ a simple mock api server...
 
 ## usage
 
-- `yarn install`
-- `yarn dev` - _uses nodemon, see below_
+- `pnpm install`
+- `pnpm dev` - _uses nodemon, see below_
 
 ```
 ➜ mock-api git:(master) yarn dev
@@ -38,9 +38,9 @@ Magic happens here -- http://localhost:8180
 
 if you prefer, you can run this in docker.
 
-- `yarn build` - _docker-compose build_
-- `yarn up` - _docker-compose up_
-- `yarn down` - _docker-compose down_
+- `pnpm build` - _docker-compose build_
+- `pnpm up` - _docker-compose up_
+- `pnpm down` - _docker-compose down_
 
 ```
 ➜ mock-api git:(master) ✗ yarn up
@@ -60,9 +60,9 @@ web_1  | --
 
 ## tests
 
-- `yarn test` - _run tests, single pass_
-- `yarn ct` - _run tests, continuously_
-- `yarn coverage` - _run coverage report_
+- `pnpm test` - _run tests, single pass_
+- `pnpm ct` - _run tests, continuously_
+- `pnpm coverage` - _run coverage report_
 
 ```
 --------------|----------|----------|----------|----------|-------------------|

@@ -1,16 +1,16 @@
-FROM node:11
+FROM node:22-slim
 
 # Create app directory
 WORKDIR /usr/src/app
 
 # Install app dependencies
-COPY package.json ./
-COPY yarn.lock ./
+RUN corepack enable
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
-RUN yarn install
+RUN pnpm install --frozen-lockfile
 
 # Bundle app source
 COPY . .
 
 EXPOSE 8180
-CMD [ "yarn", "start" ]
+CMD [ "pnpm", "start" ]
