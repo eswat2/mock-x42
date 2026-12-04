@@ -2,7 +2,7 @@
 
 const mocha = require('mocha')
 const chai = require('chai')
-const chaiHttp = require('chai-http')
+const { default: chaiHttp, request } = require('chai-http')
 const express = require('express')
 
 const { createRouter } = require('../../api/sample/router')
@@ -86,12 +86,11 @@ describe('app router test suite', () => {
     tests.forEach((api) => {
       describe(`GET: api${api.name}`, () => {
         it(`should respond to api${api.name} with ${api.type}`, () => {
-          chai
-            .request(app)
+          return request
+            .execute(app)
             .get(`/api${api.name}`)
             .buffer()
-            .end((err, res) => {
-              if (err) throw err
+            .then((res) => {
               if (api.status) {
                 res.should.have.status(api.status)
               }
